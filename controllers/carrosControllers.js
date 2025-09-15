@@ -88,7 +88,7 @@ const deleteCarro = (req,res) => {
 
 const updateCarro = (req, res) => {
     const id = parseInt(req.params.id);
-    const { nome, modelo, ano, cor, qtdeVitorias } = req.body;
+    const { nome, modelo, ano, cor, qtdeVitorias, velocidadeMaxima } = req.body;
     const idParaEditar = id;
 
     if (isNaN(idParaEditar)) {
@@ -114,7 +114,7 @@ const updateCarro = (req, res) => {
         ...(cor && {cor}),
         ...(qtdeVitorias && {qtdeVitorias}),
         ...(modelo && {modelo}), 
-        ...(velocidadeMaxima && {velocidadeMaxima})
+        ...(velocidadeMaxima && {velocidadeMaxima: parseInt(velocidadeMaxima)})
     }
         : carro
     );
