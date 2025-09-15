@@ -1,0 +1,130 @@
+import dados from "../models/dados.js";
+
+const { carros } = dados;
+let resultado = carros;
+
+const getAllCarros = (req, res) => {
+    res.status(200).json({
+    total: resultado.length,
+    carros: resultado
+    });
+}
+
+const getCarroById = (req, res) => {
+    const id = parseInt(req.params.id);
+
+    const carro = carros.find(c => c.id === parseInt (id));
+
+    if(!carro){
+        return res.status(404).json({
+            success: false,
+            message: `Carro com id: ${id} não existe`
+        })
+    }
+
+    res.status(200).json({
+    total: 1,
+    carro: carro
+    })
+}
+
+const createCarro = (req, res) => {
+    const { nome, modelo, ano, cor, qtdeVitorias } = req.body;
+
+    if(!nome || !modelo || !ano || !cor){
+        return res.status(400).json({
+            success: false,
+            message: "Nome, modelo, ano e cor são obrigatórios para um carro"
+        });
+    }
+
+    const novoCarro = {
+        id: carros.length + 1,
+        nome: nome,
+        ano: parseInt (ano),
+        cor: cor,
+        qtdeVitorias: qtdeVitorias
+    }
+
+    carros.push(novoCarro);
+
+    res.status(201).json({
+    success: true,
+    message: "Novo carro criado com sucesso",
+    carro: novoCarro
+    })
+}
+
+const deleteCarro = (req,res) => {
+    const id = parseInt(req.params.id);
+
+    if(isNaN(id)){
+        return res.status(400).json({
+            success: false,
+            message: "O id deve ser válido"
+        })
+    }
+
+    const carroRemover = carros.find(c => c.id === id);
+
+    if(!carroRemover) {
+        return res.status(404).json({
+            sucess: false,
+            message: `Carro com o id ${id} não existe`
+        })
+    }
+
+    const carrosFiltrados = carros.filter(carro => carro.id !== id);
+
+    carros.splice(0, carros.length, ...carrosFiltrados);
+
+    res.status(200).json({
+        success: true,
+        message: `O carro com id: ${id} foi removido com sucesso`
+    })
+
+}
+
+const updateCarro = (req, res) => {
+    const id = parseInt(req.params.id);
+    const { nome, modelo, ano, cor, qtdeVitorias } = req.body;
+    const idParaEditar = id;
+
+    if (isNaN(idParaEditar)) {
+        return res.status(400).json({
+            success: false,
+            messag: "O id deve ser um número válido"
+        }) 
+    }
+
+    const carroExiste = carros.find(carros => carros.id === idParaEditar);
+
+    if (!carroExiste) {
+        return res.status(404).json({
+            success: false,
+            message: `O carro com o id: ${id} não foi encontrado`
+        })
+    }
+
+    const carrosAtualizados = carros.map(carro => carro.id === idParaEditar ? {
+        ...carro,
+        ...(nome && {nome}),
+        ...(ano && {ano} ),
+        ...(cor && {cor}),
+        ...(qtdeVitorias && {qtdeVitorias}),
+        ...(modelo && {modelo})
+    }
+        : carro
+    );
+
+    carros.splice(0, carros.length, ...carrosAtualizados);
+
+    const carroEditado = carros.find(carro => carro.id === idParaEditar);
+    res.status(200).json({
+        success: true, 
+        message: "Dados atializados com sucesso",
+        carro: carroEditado
+    }) 
+}
+
+export { getAllCarros, getCarroById, createCarro, deleteCarro, updateCarro };

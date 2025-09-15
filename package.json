@@ -1,0 +1,27 @@
+{
+  "name": "projeto_carros",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "cls & nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rafael-1108/projeto_carros.git"
+  },
+  "keywords": ["senai, API, carros"],
+  "author": "Rafael",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Rafael-1108/projeto_carros/issues"
+  },
+  "homepage": "https://github.com/Rafael-1108/projeto_carros#readme",
+  "description": "API dos carros, KATCHAU",
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10"
+  }
+}
