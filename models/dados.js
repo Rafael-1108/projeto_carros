@@ -6,6 +6,7 @@ const carros = [
     ano: 2006,
     cor: "Vermelho",
     qtdeVitorias: 7,
+    velocidadeMaxima: 350
   },
   {
     id: 2,
@@ -14,6 +15,7 @@ const carros = [
     ano: 1951,
     cor: "Ferrugem",
     qtdeVitorias: 0,
+    velocidadeMaxima: 100
   },
   {
     id: 3,
@@ -22,6 +24,7 @@ const carros = [
     ano: 2002,
     cor: "Azul Claro",
     qtdeVitorias: 0,
+    velocidadeMaxima: 250
   },
   {
     id: 4,
@@ -30,6 +33,7 @@ const carros = [
     ano: 1951,
     cor: "Azul Escuro",
     qtdeVitorias: 3,
+    velocidadeMaxima: 200
   },
   {
     id: 5,
@@ -38,6 +42,7 @@ const carros = [
     ano: 1959,
     cor: "Verde e Roxo",
     qtdeVitorias: 0,
+    velocidadeMaxima: 160
   },
   {
     id: 6,
@@ -46,6 +51,7 @@ const carros = [
     ano: 1957,
     cor: "Amarelo",
     qtdeVitorias: 0,
+    velocidadeMaxima: 120
   },
   {
     id: 7,
@@ -54,6 +60,7 @@ const carros = [
     ano: 1968,
     cor: "Azul Claro",
     qtdeVitorias: 0,
+    velocidadeMaxima: 80
   },
   {
     id: 8,
@@ -62,6 +69,7 @@ const carros = [
     ano: 2006,
     cor: "Verde",
     qtdeVitorias: 1,
+    velocidadeMaxima: 330
   },    
   {
     id: 9,
@@ -70,6 +78,7 @@ const carros = [
     ano: 1957,
     cor: "Turquesa e Branca",
     qtdeVitorias: 0,
+    velocidadeMaxima: 150
   },
   {
     id: 10,
@@ -78,6 +87,7 @@ const carros = [
     ano: 1941,
     cor: "Verde Militar",
     qtdeVitorias: 0,
+    velocidadeMaxima: 120
   },
 ];
 

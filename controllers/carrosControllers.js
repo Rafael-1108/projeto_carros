@@ -29,7 +29,7 @@ const getCarroById = (req, res) => {
 }
 
 const createCarro = (req, res) => {
-    const { nome, modelo, ano, cor, qtdeVitorias } = req.body;
+    const { nome, modelo, ano, cor, qtdeVitorias, velocidadeMaxima } = req.body;
 
     if(!nome || !modelo || !ano || !cor){
         return res.status(400).json({
@@ -43,7 +43,8 @@ const createCarro = (req, res) => {
         nome: nome,
         ano: parseInt (ano),
         cor: cor,
-        qtdeVitorias: qtdeVitorias
+        qtdeVitorias: qtdeVitorias,
+        velocidadeMaxima: velocidadeMaxima
     }
 
     carros.push(novoCarro);
@@ -112,7 +113,8 @@ const updateCarro = (req, res) => {
         ...(ano && {ano} ),
         ...(cor && {cor}),
         ...(qtdeVitorias && {qtdeVitorias}),
-        ...(modelo && {modelo})
+        ...(modelo && {modelo}), 
+        ...(velocidadeMaxima && {velocidadeMaxima})
     }
         : carro
     );
@@ -127,4 +129,22 @@ const updateCarro = (req, res) => {
     }) 
 }
 
-export { getAllCarros, getCarroById, createCarro, deleteCarro, updateCarro };
+const getCarroPorCor = (req, res) => {
+    let cor = req.params.cor;
+    
+    const corEscolhida = carros.filter(c => c.cor.toLowerCase() === cor.toLowerCase());
+
+    if (!corEscolhida) {
+        return res.status(400).json({
+            succes: false,
+            message: `O carro com a cor ${cor} não existe`
+        })
+    }
+
+    res.status(200).json ({
+        success: true,
+        message: corEscolhida
+    })
+}
+
+export { getAllCarros, getCarroById, createCarro, deleteCarro, updateCarro, getCarroPorCor };
