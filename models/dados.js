@@ -7,7 +7,8 @@ const carros = [
     cor: "Vermelho",
     qtdeVitorias: 7,
     velocidadeMaxima: 350,
-    classe: "Sedan"
+    classe: "Sedan", 
+    foto: "https://static.wikia.nocookie.net/pixar/images/a/ad/Cars_Lighting_Mcqueen.png/revision/latest?cb=20191025194603&path-prefix=pt-br"
   },
   {
     id: 2,
