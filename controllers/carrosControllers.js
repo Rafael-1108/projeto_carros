@@ -167,4 +167,24 @@ const getCarroPorCor = (req, res) => {
     })
 }
 
-export { getAllCarros, getCarroById, createCarro, deleteCarro, updateCarro, getCarroPorCor };
+const getCarrosComFotos = (req, res) => {
+    const { tamanho } = req.params; // ex: "32x32" ou "64x64"
+
+    // filtra apenas os carros que tenham foto nesse tamanho
+    const carrosComFotos = carros.filter(carro => carro.foto && carro.foto[tamanho]);
+
+    if (carrosComFotos.length === 0) {
+        return res.status(404).json({
+            success: false,
+            message: `Nenhum carro possui fotos na proporção ${tamanho}`
+        });
+    }
+
+    res.status(200).json({
+        success: true,
+        total: carrosComFotos.length,
+        carros: carrosComFotos
+    });
+};
+
+export { getAllCarros, getCarroById, createCarro, deleteCarro, updateCarro, getCarroPorCor, getCarrosComFotos };
