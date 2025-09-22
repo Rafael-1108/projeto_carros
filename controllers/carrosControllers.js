@@ -30,11 +30,19 @@ const getCarroById = (req, res) => {
 
 const createCarro = (req, res) => {
     const { nome, modelo, ano, cor, qtdeVitorias, velocidadeMaxima } = req.body;
+    const classeLista = [ "Hatch", "Sedan", "SUV / Crossover", "Picape", "Caminhão / Van utilitária", "Esportivo" ]
 
-    if(!nome || !modelo || !ano || !cor){
+    if(!nome || !modelo || !ano || !cor ){
         return res.status(400).json({
             success: false,
             message: "Nome, modelo, ano e cor são obrigatórios para um carro"
+        });
+    }
+
+    if (!classe || !classeLista.includes(classe.toLowerCase())) {
+        return res.status(400).json({
+            success: false,
+            message: `O campo 'classe' é obrigatório e deve ser uma das opções: ${classeLista.join(", ")}!`
         });
     }
 
@@ -44,7 +52,8 @@ const createCarro = (req, res) => {
         ano: parseInt (ano),
         cor: cor,
         qtdeVitorias: qtdeVitorias,
-        velocidadeMaxima: velocidadeMaxima
+        velocidadeMaxima: velocidadeMaxima,
+        classe,
     }
 
     carros.push(novoCarro);
@@ -88,8 +97,9 @@ const deleteCarro = (req,res) => {
 
 const updateCarro = (req, res) => {
     const id = parseInt(req.params.id);
-    const { nome, modelo, ano, cor, qtdeVitorias, velocidadeMaxima } = req.body;
+    const { nome, modelo, ano, cor, qtdeVitorias, velocidadeMaxima, classe } = req.body;
     const idParaEditar = id;
+    const classeLista = [ "Hatch", "Sedan", "SUV / Crossover", "Picape", "Caminhão / Van utilitária", "Esportivo" ]
 
     if (isNaN(idParaEditar)) {
         return res.status(400).json({
@@ -107,6 +117,15 @@ const updateCarro = (req, res) => {
         })
     }
 
+    if(classe) {
+        if (!classeLista.includes(classe.toLowerCase())) {
+            return res.status(400).json({
+                success: false,
+                message: `O campo 'classe' deve ser uma das opções: ${classeLista.join(", ")}!`
+            });
+        } 
+    }
+
     const carrosAtualizados = carros.map(carro => carro.id === idParaEditar ? {
         ...carro,
         ...(nome && {nome}),
@@ -114,7 +133,8 @@ const updateCarro = (req, res) => {
         ...(cor && {cor}),
         ...(qtdeVitorias && {qtdeVitorias}),
         ...(modelo && {modelo}), 
-        ...(velocidadeMaxima && {velocidadeMaxima: parseInt(velocidadeMaxima)})
+        ...(velocidadeMaxima && {velocidadeMaxima: parseInt(velocidadeMaxima)}),
+        ...(classe && {classe})
     }
         : carro
     );
